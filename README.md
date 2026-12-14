@@ -1,38 +1,61 @@
+<p align="left">
+  <img src="assets/logo.png" alt="CityMart Trading logo (fictional brand)" width="200" />
+</p>
+
 # CityMart Trading Data Cleaning & Sales Audit (Sample Data Project)
 
-**Note:** This is a **Sample Data Project**. CityMart Trading is a fictional Bangladeshi trading company created for portfolio demonstration. No real client or company data is used.
+> **Sample Data Notice:** This is a **Sample Data Project**. CityMart Trading is a fictional Bangladeshi trading company created for portfolio demonstration. No real client, sales, or customer data is used.
 
-## Overview
+## Business Context
 
-This project starts with 5,000 raw, manually entered sales rows (`messy_sales_raw.xlsx` and `messy_sales_raw.csv`) containing mixed date formats, broken phone numbers, duplicate entries, region typos, currency strings, and incorrect line totals. Using Power Query, the raw table is cleaned into 4,850 verified orders and paired with a before-and-after audit dashboard in Power BI.
+Manual spreadsheet entry produces messy operational data: inconsistent date formats, currency symbols inside numeric fields, misspelled region names, duplicate rows, and arithmetic errors where entered totals do not match `Quantity x Unit Price`. Reporting directly on uncleaned data produces false revenue numbers.
 
-## Key Results (From Sample Dataset)
+This project takes 5,000 raw, dirty sales rows (`messy_sales_raw.xlsx` and `messy_sales_raw.csv`), cleans and standardizes them through Power Query into 4,850 verified orders (2025, BDT), and documents every fix in a before-and-after Power BI audit report.
 
-* **Raw Rows Loaded:** 5,000
-* **Exact Duplicates Removed:** 150
-* **Clean Orders:** 4,850 (৳18.2M clean total revenue, 10,184 units sold, ৳3,748 AOV, 46 distinct products)
-* **Line Total Mismatches Fixed:** 384 rows where `Entered Total != Qty x Unit Price`
-* **Phone Issues Flagged:** 184 invalid or missing phone numbers
+## Headline Numbers (Before & After Audit)
 
-## What Was Built
+| Metric | Value | Notes |
+|---|---|---|
+| Raw Rows Loaded | 5,000 | Mixed formats, typos, duplicates, and missing fields |
+| Exact Duplicates Removed | 150 | Deduplicated in Power Query |
+| Clean Verified Orders | 4,850 | ৳18.2M clean revenue, 10,184 units sold, ৳3,748 AOV |
+| Total Mismatches Fixed | 384 | Rows where `Entered Total != Qty x Unit Price` |
+| Phone Issues Flagged | 184 | Invalid or missing customer phone numbers |
+| Distinct Standardized Products | 46 | Unified from 203 product name variants |
 
-* **Power Query Cleaning Pipeline:** Standardized non-ISO dates (620 rows), parsed currency/comma text prices (257 rows), cleaned text/unit quantities (203 rows), unified product name variants (203 rows) and region typos (441 rows), deduplicated 150 rows, and recalculated clean totals.
-* **Before & After Audit Table:** Built an audit log comparing `Entered Total` vs `Clean Total` with exact `Variance` and `Phone Status` flags so finance or operations teams can inspect every corrected transaction.
-* **2-Page Report:**
-  1. `Clean Sales Overview`: Clean monthly revenue trend (2025, BDT), standardized region breakdown, top 10 products, and salesperson performance.
-  2. `Data Cleaning Audit`: Raw data issue counts, monthly entered vs recalculated total comparison, and a transaction-level mismatch audit log.
+## Data Cleaning Steps (Power Query)
 
-## Dashboard Screenshots
+1. **Issue Detection:** Flagged 620 non-ISO date formats, 600 phone format/missing issues, 574 missing cells, 441 region typos/case/blank entries, 257 currency/comma text prices, 248 raw line-total mismatches, 203 text/unit quantities, and 203 product name variants.
+2. **Standardization:** Parsed mixed dates into ISO `YYYY-MM-DD`, stripped currency symbols and commas from prices, extracted numeric quantities, normalized region names (`Dhaka`, `Chattogram`, `Rajshahi`, `Khulna`, `Sylhet`), and unified product names.
+3. **Deduplication & Recalculation:** Removed 150 exact duplicate records and recalculated `Clean Total = Qty * Unit Price` to isolate variance against `Entered Total`.
+4. **Audit Logging:** Built an `audit_summary` table and transaction-level audit log showing exact `Variance` and `Phone Status` (`Valid` vs `Missing`/`Invalid`).
+
+## Report Pages
 
 ### 1. Clean Sales Overview
+Presents clean total revenue (৳18.2M), monthly 2025 trend, standardized region breakdown (Dhaka leading at ৳6.6M), top 10 products (Ceiling Fan 56 inch at ৳3.22M), and salesperson performance.
+
 ![Clean Sales Overview](screenshots/01-clean-sales-overview.png)
 
 ### 2. Data Cleaning Audit
+Shows counts of all 8 raw data issue types, monthly comparison of Entered Total vs Clean Recalculated Total, and a transaction-level audit table listing mismatches and variances.
+
 ![Data Cleaning Audit](screenshots/02-data-cleaning-audit.png)
 
-## Repository Contents
+## How to Open & Explore
 
-* `pbix/CityMartSalesClean.pbix`: Full Power BI Desktop file with Power Query transformations
-* `pdf/CityMartSalesClean.pdf`: Exported 2-page PDF report
-* `screenshots/`: Power BI Desktop window captures for both pages
-* `dataset/`: Raw dirty source files (`messy_sales_raw.xlsx`, `messy_sales_raw.csv`)
+1. Download `pbix/CityMartSalesClean.pbix` and open it in **Power BI Desktop** (open **Transform Data** to inspect the Power Query M steps).
+2. Inspect the original uncleaned inputs in `dataset/messy_sales_raw.xlsx` and `dataset/messy_sales_raw.csv`.
+3. Open `pdf/CityMartSalesClean.pdf` for a static 2-page export.
+
+## Repository Structure
+
+```text
+citymart-sales-cleaning-powerbi/
+├── assets/          # Brand logos (PNG/SVG) and Power BI theme JSON
+├── dataset/         # messy_sales_raw.xlsx, messy_sales_raw.csv
+├── pbix/            # CityMartSalesClean.pbix
+├── pdf/             # CityMartSalesClean.pdf (2-page export)
+├── screenshots/     # Power BI Desktop window captures (2 pages)
+└── README.md
+```
