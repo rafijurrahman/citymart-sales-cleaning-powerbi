@@ -83,6 +83,11 @@ Before-and-after metrics (5,000 raw rows, 150 duplicates removed, 4,850 clean or
 
 ![Data Cleaning Audit](screenshots/02-data-cleaning-audit.png)
 
+### 3. Salesperson & Region Mix
+Breaks down clean orders by phone validation status (4,666 Valid at 96.2%, 145 Missing at 3.0%, and 39 Invalid Length at 0.8%), unit volume across all 7 standardized regions (3,602 units in Dhaka down to 281 Unspecified), and a full salesperson-by-region revenue matrix totaling ৳18,178,520.
+
+![Salesperson & Region Mix](screenshots/03-salesperson-and-region-mix.png)
+
 ---
 
 ## How to Open & Files Included
@@ -96,7 +101,7 @@ citymart-sales-cleaning-powerbi/
 ├── dataset/         # messy_sales_raw.xlsx, messy_sales_raw.csv
 ├── pbix/            # CityMartSalesClean.pbix
 ├── pdf/             # CityMartSalesClean.pdf (2-page export)
-├── screenshots/     # Power BI Desktop window captures (2 pages)
+├── screenshots/     # Power BI Desktop window captures (3 pages)
 └── README.md
 ```
 
